@@ -1,0 +1,19 @@
+{
+  "seed": 20261011,
+  "arm": "sr_lambda_0.05",
+  "best_epoch": 14,
+  "best_development_loss": 0.9608217111000648,
+  "validation_selected": {
+    "threshold": 0.95,
+    "tp": 6139,
+    "fp": 5633,
+    "fn": 4640,
+    "dice": 0.5444547913618022,
+    "precision": 0.5214916751613999,
+    "recall": 0.5695333518879302
+  },
+  "manifest_sha256": "e768e5c0e7078f5c94f17955677c5f8950bdb0c935bad4f96fbca11b4aa9f927",
+  "protocol_sha256": "4eed7483d3ac9e5ae1858ba73e67bb0f01ddf0022f9b80969c75010fce0daca0",
+  "test_images_accessed": false,
+  "elapsed_seconds": 903.6553730964661
+}

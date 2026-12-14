@@ -1,0 +1,11 @@
+{
+  "protocol_id": "RO1-CORRECTED-MANIFEST-UNET-UE-SR-FIVE-SEED-20261213",
+  "archival_manifest_sha256": "e768e5c0e7078f5c94f17955677c5f8950bdb0c935bad4f96fbca11b4aa9f927",
+  "portable_manifest_sha256": "470e1b3acd78c05266ab598e7fe0fa5b9883940db1928fb8260a2bb2c9f71cca",
+  "path_only_transformation": true,
+  "excluded_from_public_package": [
+    "raw images and masks",
+    "model checkpoints",
+    "dense validation and test probability maps"
+  ]
+}

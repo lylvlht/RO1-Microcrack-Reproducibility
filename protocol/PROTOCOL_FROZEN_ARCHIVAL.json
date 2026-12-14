@@ -1,0 +1,74 @@
+{
+  "protocol_id": "RO1-CORRECTED-MANIFEST-UNET-UE-SR-FIVE-SEED-20261213",
+  "status": "frozen_before_training",
+  "purpose": "Test whether the principal matched U-Net, UE and SR conclusions remain after conservatively excluding the contradictory duplicate-image pair and all of its derived augmentations.",
+  "paired_seeds": [
+    20261011,
+    20261012,
+    20261013,
+    20261014,
+    20261015
+  ],
+  "arms": [
+    "unet_common_loss",
+    "ue_lambda_0.05",
+    "sr_lambda_0.05"
+  ],
+  "data": {
+    "manifest": "<local-path-redacted>/BASELINE_SAMPLE_MANIFEST_duplicate_pair_excluded.csv",
+    "manifest_sha256": "e768e5c0e7078f5c94f17955677c5f8950bdb0c935bad4f96fbca11b4aa9f927",
+    "exclusion_policy": "exclude both conflicting originals CFVS_00015_r7_c4 and CFVS_00016_r7_c4 and all six derived augmentations without selecting or merging either label",
+    "training_images": 1430,
+    "development_images": 102,
+    "validation_images": 69,
+    "test_images": 103,
+    "input_size": [
+      256,
+      256
+    ],
+    "split_guard": "formal_source_id disjoint across train, development, validation and test",
+    "test_policy_during_training": "manifest rows may be counted, but test images and masks are not opened until every arm and seed is complete"
+  },
+  "training": {
+    "architecture": "same reconstructed U-Net used by the previous matched five-seed U-Net, UE and SR experiment",
+    "epochs": 20,
+    "batch_size": 8,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "checkpoint_rule": "minimum development loss",
+    "threshold_rule": "maximum validation Dice over thresholds 0.10 to 0.95 in 0.05 increments",
+    "pairing": "within each seed all three arms use the same initialization and shuffled sample order"
+  },
+  "loss": {
+    "common": "BCEWithLogits plus soft Dice loss",
+    "auxiliary_coefficient": 0.05,
+    "ue_auxiliary": "positive-only BCE with unit weight on every annotated crack pixel",
+    "sr_auxiliary": "positive-only BCE with per-image mean-normalised visibility-selective crack weights",
+    "causal_contrast": "UE and SR differ only in spatial allocation of the positive auxiliary weights"
+  },
+  "analysis": {
+    "primary": [
+      "low-visibility recall",
+      "average precision"
+    ],
+    "protection": [
+      "Dice",
+      "Boundary F1",
+      "high-visibility recall",
+      "precision",
+      "false-positive pixels",
+      "negative-image false-positive connected components"
+    ],
+    "statistics": "paired five-seed mean, sample SD, t-based 95% confidence interval and seed direction consistency",
+    "sensitivity_contrast": "compare corrected-manifest estimates with the previously frozen full-manifest estimates without changing thresholds or hypotheses after seeing results"
+  },
+  "frozen_constraints": [
+    "No hyperparameter search",
+    "No seed replacement",
+    "No test image or mask loading before all 15 training runs and validation threshold selections finish",
+    "No modification of the exclusion list",
+    "No threshold adjustment using test or external data",
+    "Null or adverse results must be retained"
+  ]
+}
